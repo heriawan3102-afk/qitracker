@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Puskesmas Kabupaten Garut</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --text: #0f172a;
+            --muted: #64748b;
+            --bg: #f9fafb;
+            /* gray-50 */
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            min-height: 100vh;
+        }
+
+        .tab-btn.active {
+            background: #166534;
+            color: white;
+            border-color: #166534;
+        }
+
+        .tab-btn:not(.active) {
+            background: white;
+            color: #166534;
+            border-color: #166534;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #dcfce7;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .cluster-header {
+            background: linear-gradient(135deg, rgba(22, 101, 52, 0.521) 0%, rgba(34, 197, 94, 0.199) 10%),
+                url('https://lh3.googleusercontent.com/d/15fzjWhnE3STn6JlELnGdfRr_BhoQ-4mM');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+
+<body class="pb-12 bg-gray-50">
+
+    <!-- Header -->
+    <div class="cluster-header text-white py-12 px-4 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">QI Collaborative</h1>
+            <p class="text-green-100 text-lg">Kabupaten Garut</p>
+        </div>
+    </div>
+
+    <!-- Main Container Wrapper -->
+    <div class="max-w-5xl mx-auto px-2 -mt-8 relative z-10">
+        <div class="mb-12">
+
+            <!-- Search Bar -->
+            <div class="w-full max-w-2xl mx-auto mb-10">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="text-gray-400 group-focus-within:text-green-500 transition-colors">🔍</span>
+                    </div>
+                    <input type="text" id="searchInput" onkeyup="handleSearch()"
+                        placeholder="Cari nama faskes (Rumah Sakit atau Puskesmas)..."
+                        class="block w-full pl-11 pr-12 py-4 border-2 border-gray-100 rounded-2xl bg-gray-50 focus:bg-white focus:ring-4 focus:ring-green-100 focus:border-green-500 outline-none transition-all shadow-sm text-gray-700 font-medium">
+                    <button onclick="clearSearch()" id="clearBtn"
+                        class="absolute inset-y-0 right-0 pr-4 flex items-center hidden">
+                        <span class="text-gray-400 hover:text-red-500 cursor-pointer text-xl">×</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Results Container (Hidden by default) -->
+            <div id="searchResults" class="hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl">🎯</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Hasil Pencarian</h2>
+                            <p id="searchCount" class="text-gray-500 text-sm">Ditemukan 0 fasilitas</p>
+                        </div>
+                    </div>
+                    <button onclick="clearSearch()" class="text-sm font-semibold text-green-600 hover:text-green-700">
+                        Lihat Semua Data
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="results-list">
+                </div>
+                <div class="border-b-4 border-gray-100 mt-12 mb-8"></div>
+            </div>
+
+            <div id="mainContent">
+                <!-- Daftar Isi -->
+                <div class="max-w-3xl mx-auto mb-12">
+                    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+                        <div class="bg-gradient-to-r from-green-600 to-green-500 px-6 py-4">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                                📋 Daftar Isi
+                            </h2>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-3">
+                                <li>
+                                    <a href="#section-fkrtl"
+                                        class="flex items-center gap-3 p-3 rounded-xl hover:bg-green-50 transition-colors group">
+                                        <span
+                                            class="flex items-center justify-center w-10 h-10 bg-green-100 text-green-600 rounded-full text-xl group-hover:bg-green-200 transition-colors">🏥</span>
+                                        <div>
+                                            <p class="font-semibold text-gray-800 group-hover:text-green-700">A. FKRTL -
+                                                Fasilitas Kesehatan Rujukan Tingkat Lanjutan</p>
+                                            <p class="text-sm text-gray-500">6 Rumah Sakit</p>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#section-fktp"
+                                        class="flex items-center gap-3 p-3 rounded-xl hover:bg-green-50 transition-colors group">
+                                        <span
+                                            class="flex items-center justify-center w-10 h-10 bg-green-100 text-green-600 rounded-full text-xl group-hover:bg-green-200 transition-colors">🦅</span>
+                                        <div>
+                                            <p class="font-semibold text-gray-800 group-hover:text-green-700">B. FKTP -
+                                                Fasilitas Kesehatan Tingkat Pertama</p>
+                                            <p class="text-sm text-gray-500">55 Puskesmas (4 Klaster TPCB)</p>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Separator -->
+                <div class="border-t-4 border-green-500 pt-8 mb-4"></div>
+
+                <!-- Rumah Sakit Section -->
+                <div id="section-fkrtl" class="scroll-mt-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-4xl">🏥</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-green-800">A. FKRTL - Fasilitas Kesehatan Rujukan Tingkat
+                                Lanjutan</h2>
+                            <p class="text-green-600 text-sm">6 Rumah Sakit</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="rs-list"></div>
+                </div>
+
+                <!-- Separator antara FKRTL dan FKTP -->
+                <div class="relative mt-12 mb-8">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t-2 border-green-300"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <span
+                            class="bg-white px-6 py-2 text-green-600 font-semibold text-sm rounded-full border-2 border-green-300">
+                            ✦ ✦ ✦
+                        </span>
+                    </div>
+                </div>
+
+                <!-- FKTP Section Header -->
+                <div id="section-fktp" class="scroll-mt-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-4xl">🦅</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-green-800">B. FKTP - Fasilitas Kesehatan Tingkat Pertama
+                            </h2>
+                            <p class="text-green-600 text-sm">55 Puskesmas dalam 4 Klaster TPCB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="flex flex-wrap justify-center gap-2 mt-4 mb-8">
+                    <button onclick="showTab('dadali')" id="tab-dadali"
+                        class="tab-btn active px-6 py-3 rounded-full font-semibold text-sm border-2 transition-all duration-300 shadow-md">
+                        🦅 TPCB DADALI
+                    </button>
+                    <button onclick="showTab('garuda')" id="tab-garuda"
+                        class="tab-btn px-6 py-3 rounded-full font-semibold text-sm border-2 transition-all duration-300 shadow-md">
+                        🦅 TPCB GARUDA
+                    </button>
+                    <button onclick="showTab('lodaya')" id="tab-lodaya"
+                        class="tab-btn px-6 py-3 rounded-full font-semibold text-sm border-2 transition-all duration-300 shadow-md">
+                        🦅 TPCB LODAYA
+                    </button>
+                    <button onclick="showTab('japati')" id="tab-japati"
+                        class="tab-btn px-6 py-3 rounded-full font-semibold text-sm border-2 transition-all duration-300 shadow-md">
+                        🦅 TPCB JAPATI
+                    </button>
+                </div>
+
+                <!-- Content Container -->
+                <div>
+                    <!-- TPCB DADALI -->
+                    <div id="content-dadali" class="cluster-content">
+                        <div class="bg-green-50 rounded-xl p-4 mb-6 border border-green-200">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl">🦅</span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-green-800">TPCB DADALI</h3>
+                                    <p class="text-green-600 text-sm">16 Puskesmas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+                            id="dadali-list"></div>
+                    </div>
+
+                    <!-- TPCB GARUDA -->
+                    <div id="content-garuda" class="cluster-content hidden">
+                        <div class="bg-green-50 rounded-xl p-4 mb-6 border border-green-200">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl">🦅</span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-green-800">TPCB GARUDA</h3>
+                                    <p class="text-green-600 text-sm">11 Puskesmas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+                            id="garuda-list"></div>
+                    </div>
+
+                    <!-- TPCB LODAYA -->
+                    <div id="content-lodaya" class="cluster-content hidden">
+                        <div class="bg-green-50 rounded-xl p-4 mb-6 border border-green-200">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl">🦅</span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-green-800">TPCB LODAYA</h3>
+                                    <p class="text-green-600 text-sm">13 Puskesmas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+                            id="lodaya-list"></div>
+                    </div>
+
+                    <!-- TPCB JAPATI -->
+                    <div id="content-japati" class="cluster-content hidden">
+                        <div class="bg-green-50 rounded-xl p-4 mb-6 border border-green-200">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl">🦅</span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-green-800">TPCB JAPATI</h3>
+                                    <p class="text-green-600 text-sm">16 Puskesmas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+                            id="japati-list"></div>
+                    </div>
+                </div>
+            </div> <!-- End mainContent -->
+        </div>
+    </div> <!-- End Main Card Wrapper -->
+
+    <!-- Development Page Modal -->
+    <div id="devPage" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="text-center">
+                <div class="text-5xl mb-4">🚧</div>
+                <h2 id="devTitle" class="text-xl font-bold text-gray-800 mb-2">Data Pelayanan</h2>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                    Halaman ini masih dalam tahap pengembangan.<br>
+                    Belum terdapat link ke Google Spreadsheet atau Google Drive.
+                </p>
+                <button onclick="backToHome()"
+                    class="w-full py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-colors">
+                    Kembali
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button id="scrollToTopBtn" onclick="scrollToTop()"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-green-600 text-white rounded-full shadow-2xl hidden items-center justify-center text-2xl hover:bg-green-700 hover:scale-110 transition-all z-40 focus:outline-none ring-4 ring-green-100">
+        ↑
+    </button>
+
+    <script>
+        const rumahSakit = [
+            {
+                nama: "Rumah Sakit Intan Husada",
+                data: "https://docs.google.com/spreadsheets/d/1McG0OIgYMsuUrrpBJrK5S5Ivg4dgWNU_hUOWk3jObDY/edit?usp=drive_link",
+                file: "https://drive.google.com/drive/folders/1hqZkgjC6tz31NOIyKVpRzR3xsj5MIUg0?usp=drive_link",
+                jejaring: [
+                    "Bagendit",
+                    "Karangpawitan",
+                    "Sukawening",
+                    "Karangtengah",
+                    "Leuwigoong",
+                    "Pasundan"
+                ]
+            },
+            {
+                nama: "Rumah Sakit TK.IV Guntur Garut",
+                data: "https://docs.google.com/spreadsheets/d/1fQmiwIGGpymKtguuylkS5KISTCwSqBl8KuhTTe_5Oak/edit?usp=drive_link",
+                file: "https://drive.google.com/drive/folders/1uHmuvdZ_0Soa2Cf7SwN-N_qq4E7AXe02?usp=drive_link",
+                jejaring: [
+                    "Guntur",
+                    "Haur Panggung",
+                    "Suka Senang",
+                    "Suka Mukti",
+                    "Cipanas",
+                    "Cisandaan"
+                ]
+            },
+            {
+                nama: "Rumah Sakit Nurhayati",
+                data: "https://docs.google.com/spreadsheets/d/1Kb96QzJlOsD8q8dKuKP7k8fLkrYCrFjGVaPMQB6ESNo/edit?usp=drive_link",
+                file: "https://drive.google.com/drive/folders/1GOEpcMtdePY75VTPxggSpkJ9dHLOKjaR?usp=drive_link",
+                jejaring: [
+                    "Tarogong",
+                    "Leles",
+                    "Kadungora",
+                    "Samarang",
+                    "Gadog",
+                    "Bayongbong"
+                ]
+            },
+            {
+                nama: "Rumah Sakit Nurhayati Cikajang",
+                data: "https://docs.google.com/spreadsheets/d/1E1hctJIauc3B9Xkj5MoY84YsAHNoixe4LpBJ-KJ9E8E/edit?usp=drive_link",
+                file: "https://drive.google.com/drive/folders/1K6QM1fdMYdrAJOwZqGN46-ndPF78ZpE6?usp=drive_link",
+                jejaring: [
+                    "Cikajang",
+                    "Cihurip",
+                    "Singa Jaya DTP",
+                    "Peundeuy",
+                    "Pameungpeuk",
+                    "Suka Rame"
+                ]
+            },
+            {
+                nama: "Rumah Sakit Annisa Queen",
+                data: "https://docs.google.com/spreadsheets/d/1YFm2n8gXf6OZMUXDtV0OAOG7vcMglLJAd0Kuq3aKqBk/edit?usp=drive_link",
+                file: "https://drive.google.com/drive/folders/1v2ScTq1WQEPknwuQ2R_na3aHMIWQ-HqR?usp=drive_link",
+                jejaring: [
+                    "Cibalong",
+                    "Cilimus",
+                    "Cimari",
+                    "Maroko",
+                    "Mekarmukti",
+                    "Pakuwon"
+                ]
+            },
+            {
+                nama: "Rumah Sakit Umum Daerah Malangbong",
+                data: "https://docs.google.com/spreadsheets/d/1618uZ2PuT9JyJtBajg45hExNaHf1Ofy0xtr6yqyrGyQ/edit?usp=drive_link",
+                file: "https://drive.google.com/drive/folders/1KeEiRFPgpZ1vHe1YhGFsiSykaSEQ06Cz?usp=drive_link",
+                jejaring: [
+                    "Malangbong",
+                    "Cisewu",
+                    "Talegong",
+                    "Citeras",
+                    "Sukamerang"
+                ]
+            }
+        ];
+
+        const allPuskesmas = [
+            { nama: "Puskesmas BAGENDIT", data: "https://docs.google.com/spreadsheets/d/1X--sRoPzfxn85bD2N26-yRE1O1K0KPAHdOJeRw7OLQM/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/12fgLEN-ubwjCdhIxhRy84XcehcC7Bl9d?usp=drive_link" },
+            { nama: "Puskesmas BAYONGBONG DTP", data: "https://docs.google.com/spreadsheets/d/1Yq1hguXKFXdvNtXSrHdVkSfoBpVpn3an_w1fsTvPheM/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/170gFm-J7uBrnCLx3jQTTmel6BqmPjBCm?usp=drive_link" },
+            { nama: "Puskesmas BOJONGLOA", data: "https://docs.google.com/spreadsheets/d/1Yzk36QdcDFUxpYEBm25aliLy1cr8sYKx-JgtqGhtPqY/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1O4-pUz8V_6W27_E90vCoKP4ZO_lzQYez?usp=drive_link" },
+            { nama: "Puskesmas CEMPAKA", data: "https://docs.google.com/spreadsheets/d/1ztKVR8f2GL-xr1ZzaQmWAzA1Sj08JzOfLx-3jxpqgtg/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1VdsF3Q3djkz_y7RKaeM_prp4q_lxj-n5?usp=drive_link" },
+            { nama: "Puskesmas CIBALONG", data: "https://docs.google.com/spreadsheets/d/15FJuYbfb7xLy6-t1wuxXrgZ_aC5RstgsD0RCR4P0mMY/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/178LDgR0adHy_65ABfQElwkiwRllmSsmk?usp=drive_link" },
+            { nama: "Puskesmas CIBIUK", data: "https://docs.google.com/spreadsheets/d/16ed4gk-oDnaSrUhAS_DmcNHCCs-kyaJUoDefDQ7QJyw/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/19uZ_1I4uQHyG3YtKjSpwXEV2uoF1We7q?usp=drive_link" },
+            { nama: "Puskesmas CIHURIP", data: "https://docs.google.com/spreadsheets/d/1fYikopMO2_UYM4JF7LVPzXYH9jXrnLJPZOPZDfBAP_g/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1l6UyWuuK02yNLicq2faw3NixcXlpgnzb?usp=drive_link" },
+            { nama: "Puskesmas CIKAJANG DTP", data: "https://docs.google.com/spreadsheets/d/18GWUpMnarjTNAJoT28Izhw1P4o1-yS8i6xJEcSSgay8/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/121wYQG8dURR0PU8DEMhuPz_Ez56-DHrG?usp=drive_link" },
+            { nama: "Puskesmas CILIMUS", data: "https://docs.google.com/spreadsheets/d/19yfBCEaeugzWqEKLEjENtnFbv-MBHgEq13XTPo4XKDY/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1jKTdhI4jj_9W59SJdOkzE5loVi2sP2zS?usp=drive_link" },
+            { nama: "Puskesmas CIMARAGAS", data: "https://docs.google.com/spreadsheets/d/1oZ1xelfmo9El0mKVl9FNaFjomUehp_4UaMxiS5PaAvg/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1C8qy6J28u1qVHFUN3fYxBuMIiXcmuVYF?usp=drive_link" },
+            { nama: "Puskesmas CIMARI", data: "https://docs.google.com/spreadsheets/d/1YjbuT9XNNiGUfLJj-7v-8FCLPOW7eJBK87TIN83GuBM/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1Ngrp8xd2pL9AjbIrMiYOz0MhxX51qb_7?usp=drive_link" },
+            { nama: "Puskesmas CIPANAS", data: "https://docs.google.com/spreadsheets/d/1VntusPMe9m1YPxZisZ8ciWKvREVwec0VlikXzZ5KOSE/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/18XQON5qRKWKFfOFwIWGOs8YnbmYqHMJC?usp=drive_link" },
+            { nama: "Puskesmas CISANDAAN", data: "https://docs.google.com/spreadsheets/d/1eyYnBuHRRmOFOO3xemkTvtK1u8bTYq6MxJbIasljEzs/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1OiB_rHfArm5_xuYI61z0rQA4d4e68sVk?usp=drive_link" },
+            { nama: "Puskesmas CISEWU DTP", data: "https://docs.google.com/spreadsheets/d/12_w8rtCH-bW8VbPmScXAumR6gUXo8RiwpJo1Dv6M6iw/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1c4Xk2qwqIOSuFViJmJl0z0Kwy_K8vKnf?usp=drive_link" },
+            { nama: "Puskesmas CITERAS", data: "https://docs.google.com/spreadsheets/d/1AgzEymCy-A5W0ZfKX5a0cLaTtO2ovTVvlTFjCvVuk1M/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1wcw5zL72fvPyUI5JLaKz6-uyF6lZr51O?usp=drive_link" },
+            { nama: "Puskesmas GADOG", data: "https://docs.google.com/spreadsheets/d/1_N4LeNLHVNpGzKIQX8MB2KMq6pyJ56dgMfZmifb5g4U/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1rYLp1SlqZLfHjZ37zXexfpO1ei90TIpN?usp=drive_link" },
+            { nama: "Puskesmas GARAWANGSA", data: "https://docs.google.com/spreadsheets/d/1AsfBc_UT7-yeEAAYHfp55r29pOc8L5T1JLI9OnXzkFU/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/14ykoho4eR9OEH8OAaDGbf2yr6zIw58d5?usp=drive_link" },
+            { nama: "Puskesmas GUNTUR", data: "https://docs.google.com/spreadsheets/d/1BxrDURgiPbsd9T5Ehj6jZAnPxDQXpb2WUAz9RLYbCOc/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1n6GcpYxzMIkc0rMzOLKoub1f46TBGHUx?usp=drive_link" },
+            { nama: "Puskesmas HAUR PANGGUNG", data: "https://docs.google.com/spreadsheets/d/1BcEpLyshUl2mYPc3EM_VU5zHTBeEQL7xJUffl79Z69E/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1m3X_FNvMMgFKj2inKOgiYZx-uQyt312T?usp=drive_link" },
+            { nama: "Puskesmas KADUNGORA", data: "https://docs.google.com/spreadsheets/d/1DOzb_lrnC1GZCiFuymR7hEWa09ri6WuMTOx7VFGd2y0/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1oQ_jU_u7BBCG-4_sXj4HFcFtgfOW0qq_?usp=drive_link" },
+            { nama: "Puskesmas KARANGMULYA", data: "https://docs.google.com/spreadsheets/d/1Ns3KhtJstw9TYNNPtL4Ct6YHzd-hy25oMbaTN9C1PdM/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1PTvbUUs8ne-pNoqBnb0kPqYXphqC2a9N?usp=drive_link" },
+            { nama: "Puskesmas KARANGPAWITAN", data: "https://docs.google.com/spreadsheets/d/1DQ3xVtvRC1ULoq4gdOvwldET5JcB1sNiWLVOLN23pxE/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1Ld09uB87K8rs2e9SiYUrBeLLbf-OXPGn?usp=drive_link" },
+            { nama: "Puskesmas KARANGSARI", data: "https://docs.google.com/spreadsheets/d/1F0SM39Uc0eeCAZiCdCHuWm2tFpYhxaEiFMx6DffD4aU/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1ZOq_D88YVN3k669KQZV0RMTOEB92gjlr?usp=drive_link" },
+            { nama: "Puskesmas KARANGTENGAH", data: "https://docs.google.com/spreadsheets/d/1GMjEylmt5Wh-5H5x5ZEE1TD5bZ0_iR1XZbxKpGSFvwc/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1AOG0cq3WpMdb5K7p36qReowdinbsySMW?usp=drive_link" },
+            { nama: "Puskesmas KERSAMENAK", data: "https://docs.google.com/spreadsheets/d/1lrmJVd7ycwHy6b00XBmVyMGWyJDA6oNPD-nY9lCEtQE/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1He7DArLxciULv9KJdKw_te-Z1kkIAvW5?usp=drive_link" },
+            { nama: "Puskesmas LELES DTP", data: "https://docs.google.com/spreadsheets/d/1Gi-W3ceXV1ZqNm7-I24XUNSX_Oau3MPhYGK2j4B9hn0/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1l1z8pcDfM64TtzUGgINMPzjQKBVjQCwH?usp=drive_link" },
+            { nama: "Puskesmas LEMBANG", data: "https://docs.google.com/spreadsheets/d/1HTZ3NK5UkIH6gyQJdUx94NPbGDA1WJmgo8frZAxDOi0/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1wenkeOwv18gp4Nk1bS3qyTPUsM4fUk-n?usp=drive_link" },
+            { nama: "Puskesmas LEUWIGOONG", data: "https://docs.google.com/spreadsheets/d/1Io1Zzgll-c3FytzzIL7K9eFrgiRZHKhHr5O8FNQTdw8/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/19b1tTCkU2_zIIWm125317aNbimLj_Ws_?usp=drive_link" },
+            { nama: "Puskesmas MALANGBONG DTP", data: "https://docs.google.com/spreadsheets/d/1JHo38GwOH2TV6lT9h5DXI6kgb8BWKFmjfgT5zQXqSbI/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1rQw0ieDV8y6AIIniDGG2zIEaq9RNj8Sv?usp=drive_link" },
+            { nama: "Puskesmas MAROKO", data: "https://docs.google.com/spreadsheets/d/1K9MnppNCMEpxfALffxqm43CtYkEa5QGmU1fTzr04e-A/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1ZrmM6BuvastfdFZy16gLuHUrHMmrUP8y?usp=drive_link" },
+            { nama: "Puskesmas MEKARMUKTI", data: "https://docs.google.com/spreadsheets/d/1KsSEVrKjjuDkatggTdCPR_Zgw-i6qjgG0B4RldxMK_Q/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1ntYrupp46Rn4q2Rme6Mvc7PtE-G_gw87?usp=drive_link" },
+            { nama: "Puskesmas MEKARWANGI", data: "https://docs.google.com/spreadsheets/d/1LEmNgca5Fgz_7T6iDyqPBqJZE0PzuNjePTVydj9TwIM/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1TbZGIanW32cQBhslXjfFgdyJAkd3gbui?usp=drive_link" },
+            { nama: "Puskesmas PADAWAAS", data: "https://docs.google.com/spreadsheets/d/1Lnu54U9KV8h2vPTO-0RffpbXKwQfSsZ-YJTzt-3xGHE/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1pHNgPQ2OPadF0_qRdB0d3b7vN2QFUYdB?usp=drive_link" },
+            { nama: "Puskesmas PAKUWON", data: "https://docs.google.com/spreadsheets/d/1M5luonFUKUnrlnRb89qeE-05rwaHsAv7qw7a07elIRk/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/18Mr0dFZy_7w0FnFKQCAmdA8Uw2DcS2nb?usp=drive_link" },
+            { nama: "Puskesmas PAMULIHAN", data: "https://docs.google.com/spreadsheets/d/1OE87v_SGmtIzQcrn6g0kFXnqC4_J-b_KFqlYfA__jLI/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1kQtuo4Y1YfKj3U8k_K_iyI5fln6eK49y?usp=drive_link" },
+            { nama: "Puskesmas PASUNDAN", data: "https://docs.google.com/spreadsheets/d/1ONmuIPaYXOxjgnlpfbzIHe3tzMUB8FMS0nECktlwMBo/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1VOUfOpErwU86-6UXR79KSsZTn0MgBpDE?usp=drive_link" },
+            { nama: "Puskesmas PEMBANGUNAN", data: "https://docs.google.com/spreadsheets/d/1PnL4JbHNXqyjP3wO6QCY5Bj_hOpKXAkU8CqO7nkETEQ/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1LtwbTpIIh7dqoQlyMVQ0B-oq1Y4izjzg?usp=drive_link" },
+            { nama: "Puskesmas PAMEUNGPEUK DTP", data: "https://docs.google.com/spreadsheets/d/18lEWatx80yCrPKEb60puyqlJhthhNnOrdkKade-6V3c/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1Vx8pAetDyMWPZAEiwf7BdLfeICOdZ1jD?usp=drive_link" },
+            { nama: "Puskesmas PEUNDEUY", data: "https://docs.google.com/spreadsheets/d/1E6R4dqCk5LpZzRMMX0vxzU2sVv_62jT046wjl6lL2RY/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1DbX87GCqECkZ1h_ew9ye0AzPEvO5oG1U?usp=drive_link" },
+            { nama: "Puskesmas RANCASALAK", data: "https://docs.google.com/spreadsheets/d/1RqriXqTiKj-rdOdXSgZc13sX8EykrnKegh46rukYAa8/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/12t7xbdCr_YhbjJ7r6lHk-ESyyogeaPi1?usp=drive_link" },
+            { nama: "Puskesmas SAMARANG", data: "https://docs.google.com/spreadsheets/d/1S042DVoMW1nIEHF0Q-xtrYk4oPtss5KDbKnkI3SQJpE/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/18ZdakjQ33_gG_CRgCdYjC5m7KQ0e8HMV?usp=drive_link" },
+            { nama: "Puskesmas SILIWANGI", data: "https://docs.google.com/spreadsheets/d/1VLFw-HYj0u8nH0buAyUVqtdpXe3_GDuKbBCiixw6_Sk/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1lOtCEztgbOS5ybUMw84QPQfY-yljb40b?usp=drive_link" },
+            { nama: "Puskesmas SINGA JAYA DTP", data: "https://docs.google.com/spreadsheets/d/1VVFheXGfi-hghFdnAHRbdIu_8yK0FO5oI5PWkWKxSyQ/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1SIJN93tPu45NV1vnU8EAFLdBMHPQ36TV?usp=drive_link" },
+            { nama: "Puskesmas SUKA MUKTI", data: "https://docs.google.com/spreadsheets/d/1ViGjBplUFwbXj0xV0qHrEk-Y_3FJTI-v5lvp0rv72IQ/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1-3jDd8OM_iw4_lxLa_ofrD143Hi9TiBO?usp=drive_link" },
+            { nama: "Puskesmas SUKA RAME", data: "https://docs.google.com/spreadsheets/d/1WdAc8mctdaLp-T_vynenvqYb0JUWMHd9okJt2VlR0rs/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1K0LkVeSuUw0WXnVa8SyRoERA7SICh6oO?usp=drive_link" },
+            { nama: "Puskesmas SUKA SENANG", data: "https://docs.google.com/spreadsheets/d/1_6aTmZFW9zFknEMXJr_oKlNMe6lGCLrkbD-0MS_7VH8/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1884mjwMLhhHQsHY7r4HjURnPArSw4Uqe?usp=drive_link" },
+            { nama: "Puskesmas SUKAHURIP", data: "https://docs.google.com/spreadsheets/d/1fhzNLUnQLzS2Bqeb8MuIuxBik9RwyhgkfBS8Bya019M/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1_r_heVKC9_O53-1s3A_ssTRh19PA_0TE?usp=drive_link" },
+            { nama: "Puskesmas SUKAKARYA", data: "https://docs.google.com/spreadsheets/d/1dG-m6C4G9oYBFwdICKaqmCUtfIzpvHaSYW1FstI4Q2Q/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1dCzvCF7zbismacVaX_NeVT_eZXLPZNxe?usp=drive_link" },
+            { nama: "Puskesmas SUKAMERANG", data: "https://docs.google.com/spreadsheets/d/1cY_m8DV2rBGtR5qPAFYqOfDOHU6aR2DNFoKeNe1DZnM/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1VzH_3z0CABQ8SWFziVLO4DOlbTSjcXuH?usp=drive_link" },
+            { nama: "Puskesmas SUKAMULYA", data: "https://docs.google.com/spreadsheets/d/1cH8aPZVCekfv6B5Wx6ftTOirEy9hxiuGiIxThHAB_xs/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1LwrtDAxsoOsU7e-oCxo2zOj9oWZEu0Nq?usp=drive_link" },
+            { nama: "Puskesmas SUKARAJA", data: "https://docs.google.com/spreadsheets/d/1ak-TWKrcpsMt_2bLVcWTmqD2ifCu0_c-hxTdLB4c2Js/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1K9OZyxTSaETf0hkNK67evz2qpdakWrEF?usp=drive_link" },
+            { nama: "Puskesmas SUKAWENING", data: "https://docs.google.com/spreadsheets/d/1a6A-eywdn_0wG3VIOH8Qow0VHXq2QIiJPHtjtl5Ikjc/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1QOXjB5ei0WFUpy15Pf3qDHgnVajqIYrD?usp=drive_link" },
+            { nama: "Puskesmas TALEGONG", data: "https://docs.google.com/spreadsheets/d/1aBJP6q5kGtinJ8k4cu1h94rYx-vv8_33X6iLgNF1fLI/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1rHq6lTHgSvj84ZvkuUGTBYOcEPkufEaI?usp=drive_link" },
+            { nama: "Puskesmas TAROGONG DTP", data: "https://docs.google.com/spreadsheets/d/1a9F9aismDzaxe1d6bNxfOSrx5GGzkO3B__AP-u5jRDM/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/18EScJHBUMpHa-7ycqdwuB0I5lyQQOHWQ?usp=drive_link" },
+            { nama: "Puskesmas TEGAL GEDE", data: "https://docs.google.com/spreadsheets/d/1YrqJP-3zi5ofBmcT-uFHJlOXGaelFxe_Qj848AWOXaA/edit?usp=drive_link", file: "https://drive.google.com/drive/folders/1Csz_V-I2tf6PZffRp5w-jJ3yStLNwWj-?usp=drive_link" }
+        ];
+
+        // Define clusters with their puskesmas
+        const clusters = {
+            dadali: [
+                "Cibalong", "Cilimus", "Cimari", "Maroko", "Mekarmukti",
+                "Pakuwon", "Sukahurip", "Sukakarya", "Sukamulya", "Bojongloa",
+                "Pasundan", "Siliwangi", "Kersamenak", "Mekarwangi",
+                "Padawaas", "Pembangunan"
+            ],
+            garuda: [
+                "Karangpawitan", "Garawangsa", "Sukawening", "Karangtengah",
+                "Bagendit", "Leuwigoong", "Sukamerang", "Malangbong",
+                "Citeras", "Cisewu", "Talegong"
+            ],
+            lodaya: [
+                "Tarogong", "Leles", "Kadungora", "Samarang", "Gadog",
+                "Bayongbong", "Cikajang", "Cihurip", "Singa Jaya DTP",
+                "Peundeuy", "Pameungpeuk", "Sukaraja", "Suka Rame"
+            ],
+            japati: [
+                "Cempaka", "Cibiuk", "Cimaragas", "Cipanas", "Cisandaan",
+                "Guntur", "Haur Panggung", "Karangmulya", "Karangsari",
+                "Lembang", "Pamulihan", "Rancasalak", "Suka Mukti",
+                "Sukaraja", "Suka Senang", "Tegal Gede"
+            ]
+        };
+
+        // Find puskesmas data by name
+        function findPuskesmas(nama) {
+            return allPuskesmas.find(p => p.nama.toUpperCase().includes(nama.toUpperCase()));
+        }
+
+        // Create card HTML
+        function createCard(pkm, index) {
+            // Extract name after "Puskesmas "
+            const namaLengkap = pkm.nama;
+            const namaSingkat = namaLengkap.replace('Puskesmas ', '');
+
+            return `
+                <div class="bg-white rounded-xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+                    <div class="flex items-center justify-center mb-3 mx-auto">
+                        <img src="https://drive.google.com/thumbnail?id=1-WTevmkRz74_q1O6PaxNj1HcFme2ctlq" alt="${namaLengkap}" class="w-24 h-24 object-contain">
+                    </div>
+                    <p class="text-xs text-gray-500 text-center mb-1">Puskesmas</p>
+                    <h3 class="text-sm font-bold text-center text-gray-800 mb-4 line-clamp-2 h-10">${namaSingkat}</h3>
+                    <button onclick="openLink('${pkm.data}', '${namaLengkap}', 'Data Pelayanan')" 
+                        class="w-full py-2.5 bg-green-600 text-white rounded-lg text-sm font-semibold hover:bg-green-700 transition-colors mb-2">
+                        📊 Data Pelayanan
+                    </button>
+                    <button onclick="openLink('${pkm.file}', '${namaLengkap}', 'Manajemen File')" 
+                        class="w-full py-2.5 bg-white border-2 border-green-600 text-green-600 rounded-lg text-sm font-semibold hover:bg-green-50 transition-colors">
+                        📁 Manajemen File
+                    </button>
+                </div>
+            `;
+        }
+
+        // Create card HTML for Rumah Sakit
+        function createRSCard(rs, index) {
+            // Extract name after "Rumah Sakit "
+            const namaLengkap = rs.nama;
+            const namaSingkat = namaLengkap.replace('Rumah Sakit ', '');
+
+            return `
+                <div class="bg-white rounded-xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+                    <div class="flex items-center justify-center mb-3 mx-auto">
+                        <img src="https://drive.google.com/thumbnail?id=1po6eq4g5y4aQrC50QRzcO3bEr7OKGbHh" alt="${namaLengkap}" class="w-24 h-24 object-contain">
+                    </div>
+                    <p class="text-xs text-gray-500 text-center mb-1">Rumah Sakit</p>
+                    <h3 class="text-sm font-bold text-center text-gray-800 mb-4 line-clamp-2 h-10">${namaSingkat}</h3>
+                    <button onclick="openLink('${rs.data}', '${namaLengkap}', 'Data Pelayanan')" 
+                        class="w-full py-2.5 bg-green-600 text-white rounded-lg text-sm font-semibold hover:bg-green-700 transition-colors mb-2">
+                        📊 Data Pelayanan
+                    </button>
+                    <button onclick="openLink('${rs.file}', '${namaLengkap}', 'Manajemen File')" 
+                        class="w-full py-2.5 bg-white border-2 border-green-600 text-green-600 rounded-lg text-sm font-semibold hover:bg-green-50 transition-colors mb-3">
+                        📁 Manajemen File
+                    </button>
+                    <div class="border-t border-gray-200 my-3 w-16 mx-auto"></div>
+                    <button onclick="openLink('${rs.jejaring || '#'}', '${namaLengkap}', 'Daftar Jejaring')" 
+                        class="w-full py-2.5 bg-white border-2 border-gray-400 text-gray-600 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors">
+                        🏢 Daftar Jejaring
+                    </button>
+                </div>
+            `;
+        }
+
+        // Render clusters
+        function renderClusters() {
+            // Dadali
+            let dadaliHtml = '';
+            clusters.dadali.forEach((nama, i) => {
+                const pkm = findPuskesmas(nama);
+                if (pkm) dadaliHtml += createCard(pkm, i);
+            });
+            document.getElementById('dadali-list').innerHTML = dadaliHtml;
+
+            // Garuda
+            let garudaHtml = '';
+            clusters.garuda.forEach((nama, i) => {
+                const pkm = findPuskesmas(nama);
+                if (pkm) garudaHtml += createCard(pkm, i);
+            });
+            document.getElementById('garuda-list').innerHTML = garudaHtml;
+
+            // Lodaya
+            let lodayaHtml = '';
+            clusters.lodaya.forEach((nama, i) => {
+                const pkm = findPuskesmas(nama);
+                if (pkm) lodayaHtml += createCard(pkm, i);
+            });
+            document.getElementById('lodaya-list').innerHTML = lodayaHtml;
+
+            // Japati
+            let japatiHtml = '';
+            clusters.japati.forEach((nama, i) => {
+                const pkm = findPuskesmas(nama);
+                if (pkm) japatiHtml += createCard(pkm, i);
+            });
+            document.getElementById('japati-list').innerHTML = japatiHtml;
+        }
+
+        // Tab switching
+        function showTab(cluster) {
+            // Hide all content
+            document.querySelectorAll('.cluster-content').forEach(el => el.classList.add('hidden'));
+            // Show selected content
+            document.getElementById(`content-${cluster}`).classList.remove('hidden');
+
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-${cluster}`).classList.add('active');
+
+            // Scroll to content
+            document.getElementById(`content-${cluster}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openLink(url, nama, jenis) {
+            if (jenis === "Daftar Jejaring") {
+                showJejaring(nama);
+                return;
+            }
+            if (!url || url === "#") {
+                document.getElementById("devTitle").innerText = `${jenis} - ${nama}`;
+                document.getElementById("devPage").classList.remove('hidden');
+                document.getElementById("devPage").classList.add('flex');
+            } else {
+                window.open(url, "_blank");
+            }
+        }
+
+        function backToHome() {
+            document.getElementById("devPage").classList.add('hidden');
+            document.getElementById("devPage").classList.remove('flex');
+        }
+
+        function showJejaring(nama) {
+            const target = rumahSakit.find(rs => rs.nama === nama);
+            if (!target || !target.jejaring || target.jejaring.length === 0) {
+                document.getElementById("devTitle").innerText = `Daftar Jejaring - ${nama}`;
+                document.getElementById("devPage").classList.remove('hidden');
+                document.getElementById("devPage").classList.add('flex');
+                return;
+            }
+
+            const mainContent = document.getElementById('mainContent');
+            const searchResults = document.getElementById('searchResults');
+            const resultsList = document.getElementById('results-list');
+            const searchCount = document.getElementById('searchCount');
+            const clearBtn = document.getElementById('clearBtn');
+
+            mainContent.classList.add('hidden');
+            searchResults.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+
+            let resultsHtml = '';
+            let count = 0;
+
+            target.jejaring.forEach((jejaringNama) => {
+                const pkm = findPuskesmas(jejaringNama);
+                if (pkm) {
+                    resultsHtml += createCard(pkm, count);
+                    count++;
+                }
+            });
+
+            resultsList.innerHTML = resultsHtml;
+            searchCount.innerText = `Jejaring ${nama}: ${count} puskesmas`;
+
+            if (count === 0) {
+                resultsList.innerHTML = `
+                    <div class="col-span-full py-12 text-center">
+                        <div class="text-6xl mb-4">🔍</div>
+                        <h3 class="text-xl font-bold text-gray-800">Tidak ada jejaring ditemukan</h3>
+                        <p class="text-gray-500">Belum ada data jejaring untuk rumah sakit ini.</p>
+                    </div>
+                `;
+            }
+
+            searchResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Render Rumah Sakit
+        function renderRumahSakit() {
+            let rsHtml = '';
+            rumahSakit.forEach((rs, i) => {
+                rsHtml += createRSCard(rs, i);
+            });
+            document.getElementById('rs-list').innerHTML = rsHtml;
+        }
+
+        // Search Logic
+        function handleSearch() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const mainContent = document.getElementById('mainContent');
+            const searchResults = document.getElementById('searchResults');
+            const resultsList = document.getElementById('results-list');
+            const searchCount = document.getElementById('searchCount');
+            const clearBtn = document.getElementById('clearBtn');
+
+            if (filter.length > 0) {
+                mainContent.classList.add('hidden');
+                searchResults.classList.remove('hidden');
+                clearBtn.classList.remove('hidden');
+
+                let resultsHtml = '';
+                let count = 0;
+
+                // Search in Rumah Sakit
+                rumahSakit.forEach(rs => {
+                    if (rs.nama.toUpperCase().indexOf(filter) > -1) {
+                        resultsHtml += createRSCard(rs, count);
+                        count++;
+                    }
+                });
+
+                // Search in Puskesmas
+                allPuskesmas.forEach(pkm => {
+                    if (pkm.nama.toUpperCase().indexOf(filter) > -1) {
+                        resultsHtml += createCard(pkm, count);
+                        count++;
+                    }
+                });
+
+                resultsList.innerHTML = resultsHtml;
+                searchCount.innerText = `Ditemukan ${count} fasilitas`;
+
+                if (count === 0) {
+                    resultsList.innerHTML = `
+                        <div class="col-span-full py-12 text-center">
+                            <div class="text-6xl mb-4">🔍</div>
+                            <h3 class="text-xl font-bold text-gray-800">Tidak ada hasil ditemukan</h3>
+                            <p class="text-gray-500">Coba kata kunci lain atau periksa ejaan Anda.</p>
+                        </div>
+                    `;
+                }
+            } else {
+                clearSearch();
+            }
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            const mainContent = document.getElementById('mainContent');
+            const searchResults = document.getElementById('searchResults');
+            const clearBtn = document.getElementById('clearBtn');
+
+            input.value = '';
+            mainContent.classList.remove('hidden');
+            searchResults.classList.add('hidden');
+            clearBtn.classList.add('hidden');
+        }
+
+        // Floating button logic
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('hidden');
+                scrollToTopBtn.classList.add('flex');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+                scrollToTopBtn.classList.remove('flex');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize
+        renderRumahSakit();
+        renderClusters();
+    </script>
+</body>
+
+</html>
